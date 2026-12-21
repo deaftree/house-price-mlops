@@ -1,3 +1,5 @@
+Video demo: https://drive.google.com/drive/folders/1NFwV6pjqmYc42WaFx4y5q5nygl3jN1-0?usp=sharing
+
 # House Price Prediction – MLOps End-to-End
 
 Pipeline prediksi harga rumah (Kaggle *House Prices: Advanced Regression Techniques*) yang
