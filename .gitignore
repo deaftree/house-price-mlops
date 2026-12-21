@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+data/raw/*.csv
+models_store/*.joblib
+mlruns/
+mlflow.db
+mlartifacts/
+logs/
+.pytest_cache/
