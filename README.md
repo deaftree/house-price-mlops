@@ -1,5 +1,3 @@
-Video demo: https://drive.google.com/drive/folders/1NFwV6pjqmYc42WaFx4y5q5nygl3jN1-0?usp=sharing
-
 # House Price Prediction – MLOps End-to-End
 
 Pipeline prediksi harga rumah (Kaggle *House Prices: Advanced Regression Techniques*) yang
@@ -20,7 +18,8 @@ house_price_prediction/
 ├── tests/           unit test (pytest)
 ├── notebooks/       EDA dan eksperimen
 ├── monitoring/      prometheus.yml + dashboard Grafana
-├── scripts/send_traffic.py
+├── streamlit_app/   portofolio Streamlit (Home, Prediksi Harga, Visualisasi)
+├── scripts/         send_traffic.py, make_project_diagrams.py
 ├── Dockerfile, docker-compose.yml
 └── requirements.txt, requirements-api.txt
 ```
@@ -89,6 +88,16 @@ docker compose up --build
 
 Bangkitkan trafik untuk demo: `python scripts/send_traffic.py --n 100`.
 Hentikan: `docker compose down` (tambah `-v` untuk menghapus model di volume).
+
+## 6. Portofolio Streamlit
+```
+pip install -r requirements.txt
+streamlit run streamlit_app/Home.py        # http://localhost:8501
+```
+- **Home**: tentang saya dan daftar proyek (gambar, deskripsi, detail).
+- **Prediksi Harga**: upload CSV (format `test.csv` Kaggle) → tombol *Jalankan prediksi* → tabel hasil, ringkasan, dan unduh CSV. Kalau CSV berisi `SalePrice`, RMSE/MAE/R² ikut dihitung.
+- **Visualisasi**: distribusi dan korelasi fitur, serta performa model (RMSE, MAE, R², prediksi vs aktual, residual, feature importance, learning curve) dengan pilihan model interaktif.
+- Foto profil: taruh di `streamlit_app/assets/profile.jpg`. Screenshot proyek asli: taruh di `streamlit_app/assets/projects/<slug>.png` (`house_price`, `highway`, `rag`); kalau ada, otomatis dipakai menggantikan diagram alur.
 
 ## Catatan
 - Baseline: kolom dengan >50% data kosong dibuang (termasuk beberapa kolom yang "kosong" berarti "tidak ada fasilitas"); ruang perbaikan: feature engineering dan tuning.
